@@ -603,7 +603,7 @@
    "docs": [
     "features/email_digest.md"
    ],
-   "status_note": "Not started. Nothing blocks it."
+   "status_note": "Provider chosen: Kit, free plan, account and sending address set up. Signup and sending not built yet."
   },
   {
    "id": "seo-followups",
