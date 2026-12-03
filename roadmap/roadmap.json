@@ -663,7 +663,7 @@
    "id": "search-quality-pass",
    "title": "Search quality pass",
    "track": "audience",
-   "stage": "next",
+   "stage": "shipped",
    "one_liner": "Real links to every story, fewer and stronger pages offered to Google, and a page saying how the site is made.",
    "depends_on": [
     "topic-pages",
@@ -681,15 +681,14 @@
     ],
     "reasoning": "Google is not blocked any more; it is unconvinced. Both audits say the same thing: stop asking it to index every summary and show it what is distinctive. This comes right after topic pages because it uses them.",
     "open_questions": [
-     "Whether single-source, lower-scored stories should leave the sitemap (owner's call)",
-     "Whether to name the owner as editor"
+     "Whether to name the owner as editor on the 'how it is made' page"
     ]
    },
    "docs": [
     "../../outbox/seo-audit-site-2026-12-03.md",
     "../../outbox/seo-growth-strategy-2026-12-03.md"
    ],
-   "status_note": "Planned; waiting on the owner's go-ahead."
+   "status_note": "Live. Bing registration is with the owner; naming an editor is waiting on his yes."
   },
   {
    "id": "releases-flagship",
