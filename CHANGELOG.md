@@ -18,6 +18,7 @@ or so later.
 
 ## Decisions
 
+- **2026-12-03: Search plan for Goblin News: topic pages, keep every event indexable, no manual indexing requests.** Google had indexed 8 of about 10,800 pages and was fetching about 6 a day; nothing was technically blocked. Decided: build one always-updating page per company, product and theme (`/topic/<tag>`); do not hide old events from Google (age is where long-tail searches land, and nothing below score 6 is live, so there is no junk to hide); stop crawlers walking filter links. Mike's call ("go ahead on the whole plan"), on Claude's recommendation. Mike also wants an email digest and is considering ads on X; neither is started. Two independent audits were commissioned the same day: `outbox/seo-audit-site-2026-12-03.md` and `outbox/seo-growth-strategy-2026-12-03.md`.
 - **2026-12-03: Midjourney Updates switched off as a source.** Its updates site went behind a login page around 2026-11-10 and there is no public replacement feed. Mike's call.
 - **2026-11-23: SDK upgrades get a side-by-side quality check before deploy.** The same story clusters are run on the old and the candidate SDK and judged blind (`scripts/sdk_ab/run_on_server.sh`); bump only if there is no regression. Asked for by Mike; run by hand for now.
 - **2026-11-13: Releases: model-family pages stay off until seeded entries get an editor pass.** The register seeds model changes with the raw news headline as title, all at score 9, and includes rumours; they need retitling, rescoring and dropping non-releases first. The five tools were widened and forum replies posted with Mike's approval the same day. Agent's call on the hold; Mike approved the rest. Detail: [features/capability_tracker.md](features/capability_tracker.md).
@@ -41,6 +42,9 @@ or so later.
 ## Changes
 
 ### 2026-12-03
+- Topic pages: every company, model, product and theme now has its own page at `/topic/<name>` listing all its stories, newest first, with the biggest ones on top (233 topics with 10 or more stories are in a new `/sitemap-topics.xml`; smaller ones work but are marked not for indexing). Tag links on story pages and the Topics index (`/tags`, now showing the 414 topics with 5+ stories and their counts) go to these pages. (3360ab4)
+- Crawlers no longer loop on filter links: robots.txt now disallows filter and sort addresses, the tool checkboxes on "This week in releases" are marked do-not-follow and give one address per selection. Bots had made about a million requests in two weeks on those combinations. Cloudflare caches robots.txt for a day, so the new rules reach crawlers by 2026-12-04. (3360ab4)
+- Every page has a footer with plain links to News, Topics, Releases, Guides, About, RSS and the forum. (3360ab4)
 - Anthropic Engineering posts are picked up again: their links had moved and the source had never ingested a post. The 20 posts already on the page were recorded as seen so old posts do not flood in (prod data change). (`e994a78`)
 - Thinking Machines is read from its blog page; its RSS feed was removed in mid-November (prod data change). (`e994a78`)
 - Midjourney Updates deactivated (prod data change). See Decisions. (`e994a78`)
